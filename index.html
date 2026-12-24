@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Nuestro árbol familiar</title>
+<meta name="claude:search" content="Árbol de Navidad interactivo donde cada bola es una persona de la familia. Al tocar una bola se abren sus fotos, un mensaje y un regalo virtual dibujado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap">
+<style>
+/* noche nevada: árbol iluminado al centro, el perrito dormido a sus pies; ficha de cada uno en otra vista */
+:root{--noche:#0a1430;--noche2:#1c3260;--nieve:#f6f8ff;--oro:#ffd36e;color-scheme:dark}
+body{background:var(--noche) linear-gradient(var(--noche),var(--noche2)) fixed;color:var(--nieve);font:16px/1.5 Nunito,system-ui,sans-serif;min-height:100vh}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding-block:16px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;margin:0;color:var(--oro);text-shadow:0 0 18px #ffd36e66;line-height:1.2}
+h1{font-size:52px}h2{font-size:48px;margin-top:14px}
+p{margin:6px 0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.bola{cursor:pointer;outline:none}
+.bola .c{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.bola:hover .c,.bola:focus-visible .c{transform:scale(1.1);filter:drop-shadow(0 0 10px #fff)}
+.bola text{font:700 13px Nunito,system-ui,sans-serif;fill:#3a2500;text-anchor:middle;pointer-events:none}
+.luz{animation:brillo 2.4s ease-in-out infinite}
+@keyframes brillo{50%{opacity:.35}}
+.respira{animation:respira 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes respira{50%{transform:scaleY(1.035)}}
+.zzz{animation:sube 3s ease-in-out infinite;fill:#cfdcff;font:700 18px Nunito,sans-serif}
+@keyframes sube{0%{opacity:0;transform:translateY(6px)}50%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+#nieve{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#nieve i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:cae linear infinite}
+@keyframes cae{to{transform:translate(30px,105vh)}}
+#vPersona{background:#ffffff10;border:1px solid #ffffff26;border-radius:20px;padding:18px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.fotos img,.hueco{width:100%;aspect-ratio:4/5;object-fit:cover}
+.marco{background:#fff;padding:8px 8px 22px;border-radius:4px;box-shadow:0 8px 20px #0006;transform:rotate(-2deg)}
+.marco:nth-child(2n){transform:rotate(2deg)}
+.marco img{display:block}
+.fotos.una{grid-template-columns:1fr}
+.fotos.una img{aspect-ratio:auto}
+.hueco{display:grid;place-items:center;background:#dbe3f5;color:#46557c}
+button{font:700 16px Nunito,system-ui,sans-serif;border:0;border-radius:99px;padding:12px 24px;cursor:pointer;background:var(--oro);color:#2a1d00}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.volver{background:transparent;color:var(--nieve);border:1px solid #9fb0d8}
+#regalo{animation:salta .6s ease-out}
+@keyframes salta{from{transform:scale(.2);opacity:0}70%{transform:scale(1.1);opacity:1}}
+#regalo svg{max-width:230px;margin:12px auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}}
+</style>
+<main>
+  <section id="vArbol">
+    <div id="nieve" aria-hidden="true"></div>
+    <h1>Feliz Navidad</h1>
+    <p>Toca una bola o a Jamppi para abrir su regalo, y la estrella para vernos juntos.</p>
+    <svg id="arbol" viewBox="0 0 400 540" aria-label="Árbol de Navidad de la familia">
+      <defs>
+        <linearGradient id="pino" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa872"/><stop offset="1" stop-color="#0f4a38"/></linearGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="#ffd36e" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="500" rx="215" ry="40" fill="#e6eeff"/>
+      <rect x="180" y="420" width="40" height="60" rx="4" fill="#6b3f26"/>
+      <path d="M200 230C244.5 325.0 306.8 385.79999999999995 378 420Q348.33333333333337 444 318.6666666666667 420Q289.0 444 259.33333333333337 420Q229.66666666666663 444 199.99999999999997 420Q170.33333333333331 444 140.66666666666666 420Q110.99999999999999 444 81.33333333333331 420Q51.66666666666664 444 21.99999999999998 420C93.2 385.79999999999995 155.5 325.0 200 230Z" fill="url(#pino)"/><path d="M200 145C236.5 227.5 287.6 280.29999999999995 346 310Q321.66666666666663 334 297.3333333333333 310Q273.0 334 248.66666666666666 310Q224.33333333333337 334 200.00000000000003 310Q175.66666666666669 334 151.33333333333334 310Q127.00000000000001 334 102.66666666666669 310Q78.33333333333336 334 54.00000000000002 310C112.4 280.29999999999995 163.5 227.5 200 145Z" fill="url(#pino)"/><path d="M200 60C228.0 135.0 267.2 183.0 312 210Q293.33333333333337 234 274.6666666666667 210Q256.0 234 237.33333333333334 210Q218.66666666666663 234 199.99999999999997 210Q181.33333333333331 234 162.66666666666666 210Q144.0 234 125.33333333333331 210Q106.66666666666664 234 87.99999999999997 210C132.8 183.0 172.0 135.0 200 60Z" fill="url(#pino)"/><circle class="luz" cx="172" cy="140" r="4" fill="#ffd36e" style="animation-delay:-0.00s" opacity="1"/><circle class="luz" cx="196" cy="154" r="4" fill="#ff7b7b" style="animation-delay:-0.37s" opacity="1"/><circle class="luz" cx="222" cy="160" r="4" fill="#8fd3ff" style="animation-delay:-0.74s" opacity="1"/><circle class="luz" cx="246" cy="156" r="4" fill="#fff" style="animation-delay:-1.11s" opacity="1"/><circle class="luz" cx="122" cy="230" r="4" fill="#ffd36e" style="animation-delay:-1.48s" opacity="1"/><circle class="luz" cx="146" cy="245" r="4" fill="#ff7b7b" style="animation-delay:-1.85s" opacity="1"/><circle class="luz" cx="176" cy="252" r="4" fill="#8fd3ff" style="animation-delay:-2.22s" opacity="1"/><circle class="luz" cx="208" cy="248" r="4" fill="#fff" style="animation-delay:-2.59s" opacity="1"/><circle class="luz" cx="238" cy="236" r="4" fill="#ffd36e" style="animation-delay:-2.96s" opacity="1"/><circle class="luz" cx="268" cy="220" r="4" fill="#ff7b7b" style="animation-delay:-3.33s" opacity="1"/><circle class="luz" cx="78" cy="355" r="4" fill="#8fd3ff" style="animation-delay:-3.70s" opacity="1"/><circle class="luz" cx="106" cy="370" r="4" fill="#fff" style="animation-delay:-4.07s" opacity="1"/><circle class="luz" cx="138" cy="375" r="4" fill="#ffd36e" style="animation-delay:-4.44s" opacity="1"/><circle class="luz" cx="170" cy="362" r="4" fill="#ff7b7b" style="animation-delay:-4.81s" opacity="1"/><circle class="luz" cx="204" cy="338" r="4" fill="#8fd3ff" style="animation-delay:-5.18s" opacity="1"/><circle class="luz" cx="236" cy="322" r="4" fill="#fff" style="animation-delay:-5.55s" opacity="1"/><circle class="luz" cx="272" cy="330" r="4" fill="#ffd36e" style="animation-delay:-5.92s" opacity="1"/><circle class="luz" cx="304" cy="345" r="4" fill="#ff7b7b" style="animation-delay:-6.29s" opacity="1"/><circle class="luz" cx="332" cy="368" r="4" fill="#8fd3ff" style="animation-delay:-6.66s" opacity="1"/>
+      <rect x="42" y="454" width="62" height="46" rx="4" fill="#d9434e"/><rect x="69.0" y="454" width="8" height="46" fill="#ffd36e"/><path d="M73.0 454c-22-22-24 2 0 0c22-22 24 2 0 0" fill="none" stroke="#ffd36e" stroke-width="5"/><rect x="100" y="470" width="46" height="34" rx="4" fill="#3f7fd6"/><rect x="119.0" y="470" width="8" height="34" fill="#fff"/><path d="M123.0 470c-22-22-24 2 0 0c22-22 24 2 0 0" fill="none" stroke="#fff" stroke-width="5"/>
+    </svg>
+  </section>
+  <section id="vPersona" hidden>
+    <button class="volver" id="volver">← Volver al árbol</button>
+    <h2 id="nombre" style="margin-top:16px"></h2>
+    <p id="msg"></p>
+    <div class="fotos" id="fotos"></div>
+    <button id="abrir">Abrir regalo</button>
+    <div id="regalo" hidden></div>
+  </section>
+</main>
+<script>
+// Editar aquí: nombre, mensaje, fotos y regalo de cada persona
+const personas=[
+
+ {id:"familia",nombre:"Nuestra familia",estrella:true,msg:"",fotos:["fotos/familia.jpg"]},
+ {id:"cholonda",nombre:"Cholonda",x:200,y:185,color:"#e04858",msg:"Gracias por cuidarme siempre, incluso a la distancia.",regalo:"flores",fotos:["fotos/ch1.jpg","fotos/ch2.jpg"]},
+ {id:"rorro",nombre:"Rorro",x:152,y:295,color:"#4a8ae8",msg:"Gracias por enseñarme a seguir adelante.",regalo:"tinte",fotos:["fotos/rorro1.jpeg","fotos/rorro2.jpg"]},
+ {id:"fabri",nombre:"Fabri",x:253,y:283,color:"#f0a020",msg:"Aunque esté lejos, hoy estoy con ustedes.",regalo:"abrazo",fotos:["fotos/fab1.jpg","fotos/fab2.jpg"]},
+ {id:"babosho",nombre:"Babosho",x:215,y:383,color:"#9a63d8",msg:"Santa revisó la lista... y esto te tocó.",regalo:"carbon",fotos:["fotos/b1.jpg","fotos/b2.jpg"]},
+ {id:"jamppi",nombre:"Jamppi",perro:true,msg:"Shhh... está soñando con la cena de Navidad.",regalo:"pollo",fotos:["fotos/j1.jpeg","fotos/j2.jpeg"]}
+
+];
+const S=b=>`<svg viewBox="0 0 200 160">${b}</svg>`;
+const regalos={
+ carbon:["Un saco de carbón",S('<path d="M62 55h76l22 85q2 12-10 12H50q-12 0-10-12Z" fill="#b98d57"/><path d="M62 55 54 34l22 8 12-10 13 10 14-10 10 11 21-9-8 21Z" fill="#b98d57"/><g fill="#22242b" stroke="#565b68" stroke-width="2"><path d="M68 52 74 30l20-4 8 24Z"/><path d="M98 52l8-30 24 8 2 22Z"/><path d="M14 138l14-18 20 8-4 22-24 2Z"/><path d="M160 134l18-10 14 16-10 14-20-4Z"/></g><text x="100" y="110" text-anchor="middle" font-size="18" font-weight="700" fill="#4a2b17">CARBÓN</text>')],
+ flores:["Un ramo de flores",S('<path d="M100 150 65 60M100 150V45M100 150l35-90" stroke="#2b8a5e" stroke-width="6"/>'+[[65,55,"#d65c98"],[100,40,"#f5c451"],[135,55,"#d9434e"]].map(([x,y,c])=>`<g fill="${c}"><circle cx="${x-14}" cy="${y}" r="14"/><circle cx="${x+14}" cy="${y}" r="14"/><circle cx="${x}" cy="${y-14}" r="14"/><circle cx="${x}" cy="${y+14}" r="14"/></g><circle cx="${x}" cy="${y}" r="9" fill="#fff"/>`).join(""))],
+ tinte:["Un tinte para el cabello",S('<rect x="42" y="55" width="62" height="95" rx="14" fill="#7a4a2a"/><rect x="58" y="34" width="30" height="24" fill="#e8ecf6"/><path d="M63 34 73 8l10 26Z" fill="#e8ecf6"/><rect x="50" y="80" width="46" height="44" rx="6" fill="#fff"/><text x="73" y="107" text-anchor="middle" font-size="15" font-weight="700" fill="#4a2b17">TINTE</text><path d="M130 145 165 45" stroke="#e8ecf6" stroke-width="9" stroke-linecap="round"/><path d="M157 42l22 8-7 26-23-8Z" fill="#3a2418"/>')],
+ abrazo:["Abasho besho",S('<path d="M100 145C15 95 28 20 70 20c18 0 28 12 30 22 2-10 12-22 30-22 42 0 55 75-30 125Z" fill="#d9434e"/><path d="M68 80q16-18 32-5q16-13 32 5q-32 40-64 0Z" fill="#ffb3c1"/><path d="M68 80q32 12 64 0" fill="none" stroke="#9c2a3c" stroke-width="3"/>')],
+ pollo:["Un pollo de juguete",S('<path d="M80 130v18h-12M112 130v18h12" fill="none" stroke="#f08a24" stroke-width="6"/><ellipse cx="96" cy="100" rx="52" ry="36" fill="#ffd93b"/><path d="M48 88 22 66l6 40Z" fill="#ffd93b"/><circle cx="134" cy="58" r="30" fill="#ffd93b"/><path d="M122 32q4-20 14-6q12-12 12 10Z" fill="#d9434e"/><path d="M160 54l28 9-28 11Z" fill="#f08a24"/><circle cx="142" cy="52" r="5" fill="#222"/><path d="M72 96q22 30 46 2" fill="none" stroke="#e0b41c" stroke-width="6" stroke-linecap="round"/>')],
+};
+const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
+
+const c=(x,y,r,f="#ffffff")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const poodle=`<g class="c"><ellipse cx="285" cy="508" rx="80" ry="10" fill="#93a6d4"/>
+<g class="respira" style="filter:drop-shadow(0 0 1.5px #56689a) drop-shadow(0 2px 2px #56689a66)">${c(352,478,15)}<path d="M340 492 352 480" stroke="#ffffff" stroke-width="8"/>${[[322,480,27],[295,473,29],[270,482,26],[310,492,22],[338,493,17],[285,496,20]].map(a=>c(...a)).join("")}</g>
+<ellipse stroke="#8d9cc4" cx="240" cy="503" rx="24" ry="9" fill="#f7f8fc"/><ellipse stroke="#8d9cc4" cx="274" cy="505" rx="20" ry="8" fill="#f7f8fc"/>
+${c(248,478,24)}<ellipse cx="227" cy="488" rx="17" ry="12" fill="#f7f8fc"/><ellipse cx="212" cy="485" rx="6" ry="5" fill="#3a2418"/>
+<path d="M230 476q8 7 16 0" fill="none" stroke="#3a2418" stroke-width="3" stroke-linecap="round"/>
+${[[240,455,11],[255,453,13],[268,463,10]].map(a=>c(...a,"#f7f8fc")).join("")}
+${[[268,478,13],[272,492,14],[265,500,10]].map(a=>c(...a,"#d6a574")).join("")}</g>
+<text class="zzz" x="212" y="450">z</text><text class="zzz" x="197" y="433" style="animation-delay:-1.5s">Z</text>
+<rect x="262" y="515" width="76" height="22" rx="11" fill="#ffd36e"/>`;
+for(const p of personas){
+  const a=document.createElementNS(NS,"a");
+  a.setAttribute("href","#"+p.id);a.setAttribute("class","bola");a.setAttribute("aria-label",p.nombre);
+  a.innerHTML=p.estrella?`<g class="c"><circle cx="200" cy="55" r="55" fill="url(#halo)"/><path d="M200 24l9 21 23 2-18 15 6 23-20-12-20 12 6-23-18-15 23-2z" fill="#ffd36e"/></g>`:p.perro?poodle+`<text x="300" y="531">${p.nombre}</text>`:
+  `<g class="c"><rect x="${p.x-7}" y="${p.y-41}" width="14" height="11" rx="2" fill="#ffd36e"/><circle cx="${p.x}" cy="${p.y}" r="33" fill="${p.color}" stroke="#ffd36e" stroke-width="2"/><path d="M${p.x-31} ${p.y+11}q31 14 62 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/><ellipse cx="${p.x-13}" cy="${p.y-17}" rx="9" ry="6" fill="#fff" opacity=".5"/></g><rect x="${p.x-36}" y="${p.y-9}" width="72" height="20" rx="10" fill="#fff6dc"/><text x="${p.x}" y="${p.y+6}">${p.nombre}</text>`;
+  a.addEventListener("click",e=>{e.preventDefault();location.hash=p.id;});
+  $("arbol").appendChild(a);
+}
+for(let i=0;i<45;i++){
+  const f=document.createElement("i"),t=2+Math.random()*4;
+  f.style.cssText=`left:${Math.random()*100}%;width:${t}px;height:${t}px;opacity:${.3+Math.random()*.6};animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
+  $("nieve").appendChild(f);
+}
+function mostrar(){
+  const p=personas.find(q=>"#"+q.id===location.hash);
+  $("vArbol").hidden=!!p;$("vPersona").hidden=!p;
+  if(!p)return;
+  $("nombre").textContent=p.nombre;$("msg").textContent=p.msg;
+  $("fotos").innerHTML=(p.fotos.length?p.fotos.map(f=>`<img src="${f}" alt="Foto de ${p.nombre}">`):['<div class="hueco">Foto 1</div>','<div class="hueco">Foto 2</div>']).map(h=>`<div class="marco">${h}</div>`).join("");
+  $("fotos").classList.toggle("una",!!p.estrella);
+  if(p.estrella){
+    $("fotos").innerHTML=`<div class="marco"><img src="${p.fotos[0]}" alt="Foto de la familia"></div>`;
+    $("fotos").querySelector("img").onerror=e=>{e.target.parentNode.innerHTML='<div class="hueco">Foto familiar</div>';};
+  }else{
+    const [t,dib]=regalos[p.regalo];
+    $("regalo").innerHTML=dib+`<p><strong>${t}</strong></p>`;
+  }
+  $("regalo").hidden=true;$("abrir").hidden=!!p.estrella;scrollTo(0,0);
+}
+$("abrir").onclick=()=>{$("regalo").hidden=false;$("abrir").hidden=true;};
+$("volver").onclick=()=>{location.hash="arbol";};
+addEventListener("hashchange",mostrar);mostrar();
+</script>
+
+</body>
+</html>
